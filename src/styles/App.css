@@ -1,0 +1,605 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: rgba(240, 238, 238, 0.98);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+  color: white;
+  padding: 18px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+/* Logo Icon Styles */
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.brand:hover .logo-icon {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+.logo-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+  .logo-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .logo-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.brand-text h1 {
+  font-size: 1.4rem;
+}
+
+.brand-text p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* NAVIGATION */
+.nav {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.highlight {
+  background: #facc15;
+  color: #1e293b;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+  border-radius: 20px;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  color: #1e293b;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #475569;
+}
+
+/* Course Cards Grid */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+/* OPEN COURSE BUTTON */
+.open-course-btn {
+  margin-top: 20px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.open-course-btn:hover {
+  transform: translateY(-3px);
+}
+.course-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.course-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.course-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.course-desc {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.course-stats {
+  display: flex;
+  justify-content: space-between;
+  color: #888;
+  font-size: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+/* Lesson Viewer */
+.lesson-viewer {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lesson-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.back-btn {
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.quiz-btn {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+}
+
+.quiz-btn:hover {
+  box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+}
+
+.lesson-progress {
+  color: #666;
+  font-weight: 500;
+}
+
+.lesson-content {
+  line-height: 1.8;
+  color: #2d3748;
+}
+
+.lesson-content h2 {
+  margin: 2rem 0 1rem 0;
+  color: #667eea;
+  font-size: 1.8rem;
+}
+
+.lesson-content h3 {
+  margin: 1.5rem 0 0.75rem 0;
+  color: #764ba2;
+  font-size: 1.4rem;
+}
+
+.lesson-content h4 {
+  margin: 1rem 0 0.5rem 0;
+  color: #4a5568;
+  font-size: 1.2rem;
+}
+
+.lesson-content p {
+  margin-bottom: 1rem;
+}
+
+.lesson-content ul,
+.lesson-content ol {
+  margin-left: 2rem;
+  margin-bottom: 1rem;
+}
+
+.lesson-content li {
+  margin-bottom: 0.5rem;
+}
+
+.lesson-content .example {
+  background: linear-gradient(135deg, #f0f4ff, #e9eaff);
+  padding: 1.2rem;
+  border-left: 4px solid #667eea;
+  margin: 1.2rem 0;
+  border-radius: 10px;
+}
+
+.lesson-content .warning {
+  background: linear-gradient(135deg, #fff5f0, #ffe8e0);
+  border-left: 4px solid #ed8936;
+}
+
+.lesson-content .tip {
+  background: linear-gradient(135deg, #e0f2fe, #d0e8ff);
+  border-left: 4px solid #4299e1;
+}
+
+.lesson-content .table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lesson-content .table th,
+.lesson-content .table td {
+  border: 1px solid #e2e8f0;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.lesson-content .table th {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-weight: 600;
+}
+
+.lesson-content .table tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #f0f0f0;
+}
+
+.lesson-nav button {
+  padding: 0.75rem 1.8rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.lesson-nav button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.lesson-nav button:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  background: #e2e8f0;
+  border-radius: 10px;
+  height: 8px;
+  margin: 1rem 0 2rem 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #48bb78, #38a169);
+  height: 8px;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* Quiz Styles */
+.quiz-container {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.5s ease;
+}
+
+.quiz-container h2 {
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.quiz-question {
+  margin-bottom: 2rem;
+  padding: 1.2rem;
+  background: #f7fafc;
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.quiz-question:hover {
+  background: #f0f4ff;
+}
+
+.question-text {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #2d3748;
+  font-size: 1.05rem;
+}
+
+.quiz-option {
+  display: block;
+  margin: 0.6rem 0;
+  padding: 0.6rem;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.quiz-option:hover {
+  background: #e2e8f0;
+}
+
+.quiz-option input {
+  margin-right: 0.75rem;
+  cursor: pointer;
+}
+
+.submit-quiz {
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  transition: all 0.3s;
+}
+
+.submit-quiz:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+}
+
+.quiz-result {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.quiz-result.pass {
+  background: linear-gradient(135deg, #c6f6d5, #9ae6b4);
+  color: #22543d;
+}
+
+.quiz-result.fail {
+  background: linear-gradient(135deg, #fed7d7, #feb2b2);
+  color: #742a2a;
+}
+
+.quiz-result h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+/* Footer */
+.footer {
+  background: #0d1b2a;
+  color: white;
+  padding: 40px 20px 10px;
+  margin-top: 25px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+.footer-about {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+  padding-bottom: 15px;
+}
+
+.footer-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  margin-bottom: 15px;
+}
+
+.about-text {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 350px;
+  margin: auto;
+}
+
+.footer-social {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+}
+
+.footer-social h3 {
+  margin-bottom: 15px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 28px;
+  margin: 0 10px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #00b4d8;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid #ffffff33;
+  padding-top: 10px;
+}
+/* Responsive */
+@media (max-width: 769px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .lesson-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .lesson-viewer,
+  .quiz-container {
+    padding: 1.5rem;
+  }
+
+  .lesson-nav button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .lesson-content h3 {
+    font-size: 1.2rem;
+  }
+}
